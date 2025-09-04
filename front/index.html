@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager - Trello Style</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Task Manager</h1>
+        <div class="user-section">
+            <span class="user-email" id="current-user">Não logado</span>
+            <button class="btn btn-secondary" id="login-btn">Login</button>
+            <button class="btn btn-secondary" id="register-btn">Registrar</button>
+        </div>
+    </header>
+
+    <div class="container" id="board-container">
+        <!-- Colunas serão adicionadas dinamicamente -->
+    </div>
+
+    <!-- Modal para Login/Registro -->
+    <div class="modal" id="auth-modal">
+        <div class="modal-content">
+            <h2 id="auth-modal-title">Login</h2>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Senha</label>
+                <input type="password" id="password" required>
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-secondary" id="cancel-auth-btn">Cancelar</button>
+                <button class="btn btn-primary" id="submit-auth-btn">Entrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Adicionar/Editar Tarefa -->
+    <div class="modal" id="task-modal">
+        <div class="modal-content">
+            <h2 id="task-modal-title">Nova Tarefa</h2>
+            <div class="form-group">
+                <label for="task-title">Título</label>
+                <input type="text" id="task-title" required>
+            </div>
+            <div class="form-group">
+                <label for="task-description">Descrição</label>
+                <textarea id="task-description" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="task-status">Status</label>
+                <select id="task-status">
+                    <option value="pending">Pendente</option>
+                    <option value="doing">Em Andamento</option>
+                    <option value="done">Concluído</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="task-user">Responsável</label>
+                <select id="task-user"></select>
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-secondary" id="cancel-task-btn">Cancelar</button>
+                <button class="btn btn-danger" id="delete-task-btn" style="display: none;">Excluir</button>
+                <button class="btn btn-primary" id="save-task-btn">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
